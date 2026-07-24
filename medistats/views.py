@@ -1,6 +1,7 @@
 from django.http import HttpRequest, HttpResponse
 from django.core.exceptions import PermissionDenied
 from django.shortcuts import render
+from django.utils.html import escape
 from .models import medistatsData
 from hashlib import sha256, sha512
 import time as time
@@ -63,12 +64,12 @@ def log(request):
             # <tr><th>No</th><th>Date</th><th>Player</th><th>Bot</th><th>Result</th></tr>
             output += "<thead><tr>"
             for heading in data_json[0]:
-               output += f"<th>{heading.capitalize()}</th>"
+               output += f"<th>{escape(heading.capitalize())}</th>"
             output += "</tr></thead><tbody>"
             for item in data_json:
                output += "<tr>"
                for topic in item:
-                  output += f"<td>{item[topic]}</td>"
+                  output += f"<td>{escape(item[topic])}</td>"
                output += "</tr>"
             output += "</tbody>"
          return render(request,("display.html"),{
