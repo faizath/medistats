@@ -21,7 +21,7 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
-    path('log/', views.log, name='log'),
+    path('entry/', views.log, name='entry'),
     #path('', TemplateView.as_view(template_name = 'index.html'), name = 'index'),
     path("logout/", LogoutView.as_view(), name="logout"),
     path('auth/', include('social_django.urls', namespace='social')),

@@ -30,7 +30,7 @@ def log(request):
          update_data.data = json.dumps(update_json)
          update_data.save()
          response = HttpResponse(status=302)
-         response['Location'] = '/log?display=' + request.GET["update"]
+         response['Location'] = '/entry?display=' + request.GET["update"]
          return response
       elif request.GET.get('form') and (request.GET["form"] == "bloodpressure" or request.GET["form"] == "oximetry" or request.GET["form"] == "temperature" or request.GET["form"] == "glucose" or request.GET["form"] == "medication"):
          inputs = {"bloodpressure":3,"oximetry":2,"temperature":1,"glucose":1,"medication":2}

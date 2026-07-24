@@ -15,14 +15,14 @@ var a = (elem) => {
   elem.onclick = function() {
     s("a.active").classList.remove("active");
     elem.classList.add("active");
-    s("iframe").src = "/log/?display=" + elem.children[0].children[0].getAttribute("xlink:href").slice(1);
+    s("iframe").src = "/entry/?display=" + elem.children[0].children[0].getAttribute("xlink:href").slice(1);
   };
 });
 var inputname = {"bloodpressure":["Systolic","Diastolic","Pulse"],"oximetry":["Oximetry","Pulse"],"temperature":["Temperature"],"glucose":["Glucose"],"medication":["Medicine","Dosage"]};
 if (s("button#add")) {
   s("button#add").onclick = () => {
     var type = new URL(window.location.href).searchParams.get("display");
-    window.location.href = `/log?form=${type}`;
+    window.location.href = `/entry?form=${type}`;
   };
 }
 if (s("form#form")) {
@@ -35,6 +35,6 @@ if (s("form#form")) {
       newlog[inputname[type][i].toLowerCase()] = s(`input[name='${inputname[type][i].toLowerCase()}']`).value;
     }
     newlog["comment"] = s("input#floatingComment").value;
-    window.location.href = `/log?update=${type}&value=${encodeURIComponent(JSON.stringify(newlog))}`;
+    window.location.href = `/entry?update=${type}&value=${encodeURIComponent(JSON.stringify(newlog))}`;
   };
 }
