@@ -1,0 +1,19 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: DockerFile
+    image: medistats-poetry
+    env_file:
+      - .env
+    environment:
+      # Point Django's SQLite at the mounted volume so data survives container recreation.
+      DJANGO_DB_PATH: /data/db.sqlite3
+    ports:
+      - "8080:80"
+    volumes:
+      - medistats-data:/data
+    restart: unless-stopped
+
+volumes:
+  medistats-data:

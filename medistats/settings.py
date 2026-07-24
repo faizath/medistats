@@ -84,7 +84,9 @@ LOGOUT_REDIRECT_URL = '/'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        # Override with DJANGO_DB_PATH (e.g. /data/db.sqlite3 on a mounted volume)
+        # to persist the database outside the container; defaults to the repo dir.
+        'NAME': os.environ.get('DJANGO_DB_PATH', BASE_DIR / 'db.sqlite3'),
     }
 }
 
