@@ -2,7 +2,7 @@ services:
   web:
     build:
       context: .
-      dockerfile: DockerFile
+      dockerfile: Dockerfile
     image: medistats-poetry
     env_file:
       - .env

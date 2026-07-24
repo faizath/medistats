@@ -18,7 +18,7 @@ WORKDIR /usr/src/app
 COPY pyproject.toml poetry.lock ./
 RUN poetry install --only main --no-root
 
-# ---- Runtime: copy the venv + app, install runtime shared libs, run ----
+# ---- Runtime: copy the .venv + app, install runtime shared libs, run ----
 FROM python:3.11-slim-bookworm AS runtime
 
 ENV PATH="/usr/src/app/.venv/bin:$PATH" \
