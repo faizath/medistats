@@ -35,6 +35,9 @@ if (s("form#form")) {
       newlog[inputname[type][i].toLowerCase()] = s(`input[name='${inputname[type][i].toLowerCase()}']`).value;
     }
     newlog["comment"] = s("input#floatingComment").value;
-    window.location.href = `/entry?update=${type}&value=${encodeURIComponent(JSON.stringify(newlog))}`;
+    var form = s("form#form");
+    var u = document.createElement("input"); u.type = "hidden"; u.name = "update"; u.value = type; form.appendChild(u);
+    var v = document.createElement("input"); v.type = "hidden"; v.name = "value"; v.value = JSON.stringify(newlog); form.appendChild(v);
+    form.submit();
   };
 }

@@ -22,16 +22,16 @@ def index(request):
 def log(request):
    if request.user.is_authenticated:
       title = {"bloodpressure":"Blood Pressure","oximetry":"Oximetry","temperature":"Temperature","glucose":"Glucose","medication":"Medication"}
-      if request.GET.get('update') and (request.GET["update"] == "bloodpressure" or request.GET["update"] == "oximetry" or request.GET["update"] == "temperature" or request.GET["update"] == "glucose" or request.GET["update"] == "medication"):
+      if request.method == "POST" and request.POST.get('update') and (request.POST["update"] == "bloodpressure" or request.POST["update"] == "oximetry" or request.POST["update"] == "temperature" or request.POST["update"] == "glucose" or request.POST["update"] == "medication"):
          update_data = medistatsData.objects.get(username=request.user.username)
          update_json = json.loads(update_data.data)
-         update_category = update_json[request.GET["update"]] 
-         update_category += [json.loads(request.GET["value"])]
-         update_json[request.GET["update"]] = update_category
+         update_category = update_json[request.POST["update"]]
+         update_category += [json.loads(request.POST["value"])]
+         update_json[request.POST["update"]] = update_category
          update_data.data = json.dumps(update_json)
          update_data.save()
          response = HttpResponse(status=302)
-         response['Location'] = '/entry?display=' + request.GET["update"]
+         response['Location'] = '/entry/?display=' + request.POST["update"]
          return response
       elif request.GET.get('form') and (request.GET["form"] == "bloodpressure" or request.GET["form"] == "oximetry" or request.GET["form"] == "temperature" or request.GET["form"] == "glucose" or request.GET["form"] == "medication"):
          inputs = {"bloodpressure":3,"oximetry":2,"temperature":1,"glucose":1,"medication":2}

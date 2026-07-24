@@ -39,7 +39,8 @@
             </div>
     
             <div class="modal-body p-5 pt-0">
-            <form id="form">
+            <form id="form" method="post" action="/entry/">
+                {% csrf_token %}
                 {% autoescape off %}
                     {{ inputtemplate }}
                 {% endautoescape %}
