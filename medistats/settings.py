@@ -27,6 +27,11 @@ DEBUG = os.environ.get('DJANGO_DEBUG', 'False').lower() in ('1', 'true', 'yes', 
 
 ALLOWED_HOSTS = ['*']
 
+# Behind CapRover/nginx TLS termination: trust the proxy's forwarded scheme so
+# request.scheme / request.is_secure() reflect the external https URL. This makes
+# social-auth generate https redirect_uris that match the GitHub OAuth callback.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
 # Application definition
 
 INSTALLED_APPS = [
