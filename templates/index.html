@@ -55,7 +55,24 @@
 </svg>
 
 <main>
-  <div class="d-flex flex-column flex-shrink-0 p-3 text-white bg-dark" style="width: 280px;">
+  <!-- Mobile top bar with hamburger (hidden on md+) -->
+  <div class="d-flex d-md-none align-items-center p-2 text-white bg-dark">
+    <button id="sidebarToggle" class="btn btn-dark border-0 p-1 me-2" type="button" aria-label="Toggle menu" aria-expanded="false" aria-controls="sidebar">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+        <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
+      </svg>
+    </button>
+    <a href="/" class="d-flex align-items-center text-white text-decoration-none">
+      <img src="{% static 'medistats.png' %}" width="32" height="32"/>
+      <span class="fs-5 ms-2">Medistats</span>
+    </a>
+  </div>
+
+  <!-- Dimmed backdrop behind the mobile drawer -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <!-- Sidebar: static column on desktop, off-canvas drawer on mobile -->
+  <div id="sidebar" class="sidebar d-flex flex-column flex-shrink-0 p-3 text-white bg-dark" style="width: 280px;">
     <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none">
       <img src="{% static 'medistats.png' %}" width="40" height="40"/>
       <span class="fs-4">Medistats</span>

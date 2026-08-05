@@ -11,6 +11,29 @@ var a = (elem) => {
     new bootstrap.Tooltip(tooltipTriggerEl)
   })
 })();
+
+// Hamburger: open/close the off-canvas sidebar drawer on mobile
+(function () {
+  var toggle = s("#sidebarToggle");
+  var sidebar = s("#sidebar");
+  var backdrop = s("#sidebarBackdrop");
+  if (!toggle || !sidebar || !backdrop) return;
+  function setOpen(open) {
+    sidebar.classList.toggle("sidebar-open", open);
+    backdrop.classList.toggle("show", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  toggle.addEventListener("click", function () {
+    setOpen(!sidebar.classList.contains("sidebar-open"));
+  });
+  backdrop.addEventListener("click", function () {
+    setOpen(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") setOpen(false);
+  });
+})();
+
 [].forEach.call(a("a.nav-link"), function(elem) {
   elem.onclick = function() {
     s("a.active").classList.remove("active");
@@ -18,6 +41,9 @@ var a = (elem) => {
     var icon = elem.querySelector("svg use");
     s("iframe").src = "/entry/?display=" + (icon ? icon.getAttribute("xlink:href").slice(1)
                                                   : elem.getAttribute("data-display"));
+    // Close the mobile drawer after picking a section
+    if (s("#sidebar")) s("#sidebar").classList.remove("sidebar-open");
+    if (s("#sidebarBackdrop")) s("#sidebarBackdrop").classList.remove("show");
   };
 });
 var inputname = {"bloodpressure":["Systolic","Diastolic","Pulse"],"oximetry":["Oximetry","Pulse"],"temperature":["Temperature"],"glucose":["Glucose"],"medication":["Medicine","Dosage"]};
