@@ -33,11 +33,13 @@
             <h1 class="fw-bold mb-0 fs-2">{{ title }}</h1>
             </div>
             <div class="modal-body p-5 pt-0">
+            <div class="table-responsive">
                 <table class="table">
                     {% autoescape off %}
                         {{ output }}
                     {% endautoescape %}
                 </table>
+            </div>
                 <button class="w-100 mb-2 btn btn-lg rounded-3 btn-primary" id="add">Add new log</button>
             </div>
         </div>

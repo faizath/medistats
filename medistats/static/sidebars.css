@@ -87,3 +87,67 @@ main {
 
 .fw-semibold { font-weight: 600; }
 .lh-tight { line-height: 1.25; }
+
+/* ---- Responsive: stack the layout on small screens ---- */
+@media (max-width: 767.98px) {
+  /* Page layout stacks vertically: top bar over content */
+  main {
+    flex-direction: column;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  /* Sidebar collapses into a slim top bar (overrides inline width: 280px) */
+  .d-flex.flex-column.flex-shrink-0.p-3.text-white.bg-dark {
+    width: 100% !important;
+    flex-direction: row;
+    align-items: center;
+    gap: .75rem;
+    padding: .5rem .75rem !important;
+  }
+
+  /* Drop the sidebar hr dividers and the fixed 1.5rem divider column */
+  main > .d-flex.flex-column.flex-shrink-0.p-3.text-white.bg-dark > hr,
+  .b-example-divider {
+    display: none;
+  }
+
+  /* Nav strip: icons + labels side by side, scrollable, pushed right */
+  .d-flex.flex-column.flex-shrink-0.p-3.text-white.bg-dark ul {
+    flex-direction: row;
+    overflow-x: auto;
+    margin-bottom: 0 !important;
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .nav-pills .nav-link {
+    padding: .375rem .625rem;
+    font-size: .875rem;
+  }
+  .nav-pills .nav-link svg {
+    display: none; /* icons add nothing at this size; labels stay tappable */
+  }
+
+  /* Iframe fills the space below the top bar instead of a full 100vh column */
+  main iframe {
+    height: auto !important;
+    flex-grow: 1;
+    min-height: calc(100vh - 56px);
+  }
+
+  /* Modal pages: edge-to-edge full-screen sheet */
+  .modal-dialog {
+    margin: 0;
+  }
+  .modal-content {
+    border-radius: 0;
+    min-height: 100vh;
+  }
+  .modal-body,
+  .modal-header {
+    padding: 1.5rem 1rem !important;
+  }
+  .modal-header h1 {
+    font-size: 1.25rem !important;
+  }
+}

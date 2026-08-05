@@ -15,7 +15,9 @@ var a = (elem) => {
   elem.onclick = function() {
     s("a.active").classList.remove("active");
     elem.classList.add("active");
-    s("iframe").src = "/entry/?display=" + elem.children[0].children[0].getAttribute("xlink:href").slice(1);
+    var icon = elem.querySelector("svg use");
+    s("iframe").src = "/entry/?display=" + (icon ? icon.getAttribute("xlink:href").slice(1)
+                                                  : elem.getAttribute("data-display"));
   };
 });
 var inputname = {"bloodpressure":["Systolic","Diastolic","Pulse"],"oximetry":["Oximetry","Pulse"],"temperature":["Temperature"],"glucose":["Glucose"],"medication":["Medicine","Dosage"]};
