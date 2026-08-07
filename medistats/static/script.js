@@ -53,6 +53,14 @@ if (s("button#add")) {
     window.location.href = `/entry?form=${type}`;
   };
 }
+[].forEach.call(a("button.del-btn"), function(btn) {
+  btn.onclick = function() {
+    if (!confirm("Delete this entry?")) return;
+    s("#deleteCat").value = btn.getAttribute("data-cat");
+    s("#deleteId").value = btn.getAttribute("data-id");
+    s("#deleteForm").submit();
+  };
+});
 if (s("form#form")) {
   s("form#form").onsubmit = (e) => {
     e.preventDefault();

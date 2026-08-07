@@ -41,6 +41,11 @@
                 </table>
             </div>
                 <button class="w-100 mb-2 btn btn-lg rounded-3 btn-primary" id="add">Add new log</button>
+                <form id="deleteForm" method="post" action="/entry/" style="display:none">
+                    {% csrf_token %}
+                    <input type="hidden" name="delete" id="deleteCat">
+                    <input type="hidden" name="id" id="deleteId">
+                </form>
             </div>
         </div>
         </div>

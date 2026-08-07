@@ -41,11 +41,12 @@
             <div class="modal-body p-5 pt-0">
             <form id="form" method="post" action="/entry/">
                 {% csrf_token %}
+                {% if edit_id %}<input type="hidden" name="id" value="{{ edit_id }}">{% endif %}
                 {% autoescape off %}
                     {{ inputtemplate }}
                 {% endautoescape %}
                 <div class="form-floating mb-3">
-                <input type="text" class="form-control rounded-3" id="floatingComment" placeholder="Comment">
+                <input type="text" class="form-control rounded-3" id="floatingComment" placeholder="Comment" value="{{ comment }}">
                 <label for="floatingComment">Comment</label>
                 </div>
                 <button class="w-100 mb-2 btn btn-lg rounded-3 btn-primary" type="submit">Submit new log</button>
